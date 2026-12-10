@@ -187,7 +187,7 @@
             Agenda Eletrônica Completa
           </h1>
           <span class="mt-0.5 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 shrink-0">
-            LOCALSTORAGE v2
+            LOCALSTORAGE
           </span>
         </div>
       </div>
@@ -327,14 +327,14 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-[11px] font-semibold">
-              CLIMA SEMANAL (SEG → DOM)
+              CLIMA SEMANAL
             </span>
             <span id="weather-location" class="text-xs font-mono text-zinc-300">Nova Iguaçu, RJ</span>
             <span id="weather-temp" class="text-xs font-mono font-bold text-cyan-300">--°C</span>
             <span id="weather-desc" class="text-xs text-zinc-400">Sincronizando...</span>
           </div>
           <p id="weather-meta" class="text-[11px] text-zinc-400 mt-1 truncate">
-            Sem chave de API (Open-Meteo) • Atualização automática a cada 5s
+            Open-Meteo • Atualização automática a cada 30s
           </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -359,10 +359,10 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
         <div>
           <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px] font-semibold">
-            VISÃO SEMANAL RÁPIDA
+            VISÃO SEMANAL
           </span>
           <h2 class="text-lg sm:text-xl font-bold text-zinc-50 tracking-tight mt-1">
-            Visão Semanal Rápida (Clique no dia para focar)
+            Visão Semanal Rápida - Cada Dia Suas Próprias Atividades
           </h2>
           <p class="text-xs text-zinc-400">Selecione um dia da semana para focar a execução e sincronizar o dia ativo nos quadros conectados.</p>
         </div>
@@ -377,13 +377,13 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
         <div>
           <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-semibold">
-            COMO FAZER • SEQUÊNCIAS
+            COMO FAZER
           </span>
           <h2 class="text-lg sm:text-xl font-bold text-zinc-50 tracking-tight mt-1">
             Sequência de Atividades (Execução Ordenada)
           </h2>
           <p class="text-xs text-zinc-400">
-            Defina um nome e a ordem exata das etapas (separadas por <code class="text-zinc-300">+</code> ou nova linha). Clique nas etapas para acompanhar.
+            Defina um nome e a ordem exata das etapas (separadas por <code class="text-zinc-300">+</code> ou nova linha).
           </p>
         </div>
 
@@ -422,9 +422,9 @@
             HORÁRIOS &amp; CHECK
           </span>
           <h2 class="text-lg sm:text-xl font-bold text-zinc-50 tracking-tight mt-1">
-            Matrizes de Horários (24h/dia • Base 60) &amp; Checklists Diário/Semanal
+            Matrizes de Horários (24h/dia) &amp; Checklists Diário/Semanal
           </h2>
-          <p class="text-xs text-zinc-400">1 hora = 60 minutos (ex.: <code>1.5h</code> = <code>1h30m</code> = <code>90 min</code>; <code>0.5h</code> = <code>0h30m</code> = <code>30 min</code>).</p>
+          <p class="text-xs text-zinc-400">Modo de Preenchimento: <code>1.5h</code> = <code>1h30m</code> = <code>90 min</code>; <code>0.5h</code> = <code>0h30m</code> = <code>30 min</code></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="autofillCurrentWeekDates()" class="px-2.5 py-1.5 rounded-xl text-xs bg-surface-850 hover:bg-surface-800 text-zinc-200 border border-zinc-700">
@@ -473,7 +473,7 @@
               </div>
             </div>
             <div id="conv-hm-readout" class="mt-2.5 px-2.5 py-1.5 rounded-lg bg-surface-900 border border-zinc-800 text-xs font-mono text-indigo-300">
-              Equivalente: 1h30m (90 min)
+              Equivalente: 1,5 = 1h30m (90 min)
             </div>
             <div class="mt-3 pt-2.5 border-t border-zinc-800 flex flex-wrap gap-1.5">
               <button type="button" onclick="setPreset(0.1)" class="px-2 py-1 rounded bg-surface-900 text-[11px] font-mono text-zinc-300 border border-zinc-800">0.1h = 0h06m</button>
@@ -504,7 +504,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="rounded-xl border border-zinc-800 bg-surface-900 overflow-hidden">
             <div class="px-3.5 py-2 bg-surface-850 border-b border-zinc-800 flex items-center justify-between">
-              <span class="text-xs font-semibold text-zinc-100">Checklist Diário (19 Itens)</span>
+              <span class="text-xs font-semibold text-zinc-100">Checklist Diário</span>
               <button type="button" onclick="addCheckRow('daily')" class="px-2 py-1 rounded text-[11px] bg-indigo-600/20 text-indigo-300 border border-indigo-500/40">+ Item</button>
             </div>
             <div class="overflow-x-auto">
@@ -519,7 +519,7 @@
                     <th class="p-1 text-center w-8">Sex</th>
                     <th class="p-1 text-center w-8">Sáb</th>
                     <th class="p-1 text-center w-8">Dom</th>
-                    <th class="p-1 text-center w-11">Tot</th>
+                    <th class="p-1 text-center w-11">Total</th>
                     <th class="p-1 w-7"></th>
                   </tr>
                 </thead>
@@ -530,7 +530,7 @@
 
           <div class="rounded-xl border border-zinc-800 bg-surface-900 overflow-hidden">
             <div class="px-3.5 py-2 bg-surface-850 border-b border-zinc-800 flex items-center justify-between">
-              <span class="text-xs font-semibold text-zinc-100">Checklist Semanal (15 Itens)</span>
+              <span class="text-xs font-semibold text-zinc-100">Checklist Semanal</span>
               <button type="button" onclick="addCheckRow('weekly')" class="px-2 py-1 rounded text-[11px] bg-emerald-600/20 text-emerald-300 border border-emerald-500/40">+ Item</button>
             </div>
             <div class="overflow-x-auto">
@@ -545,7 +545,7 @@
                     <th class="p-1 text-center w-8">Sex</th>
                     <th class="p-1 text-center w-8">Sáb</th>
                     <th class="p-1 text-center w-8">Dom</th>
-                    <th class="p-1 text-center w-11">Tot</th>
+                    <th class="p-1 text-center w-11">Total</th>
                     <th class="p-1 w-7"></th>
                   </tr>
                 </thead>
@@ -562,12 +562,12 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
         <div>
           <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 font-mono text-[11px] font-semibold">
-            04 • BANCO DE ATIVIDADES POR ÁREA DA VIDA
+            BANCO DE ATIVIDADES
           </span>
           <h2 class="text-lg sm:text-xl font-bold text-zinc-50 tracking-tight mt-1">
-            04 • Banco de Atividades por Área da Vida (Quadrados Arrastáveis)
+            Banco de Atividades por Área da Vida - Atividades Arrastáveis para Alocação por Período
           </h2>
-          <p class="text-xs text-zinc-400">Arraste os quadrados para Manhã, Tarde ou Noite acima, ou envie rápido pelos botões M / T / N.</p>
+          <p class="text-xs text-zinc-400">Envie rápido pelos botões M / T / N ou Arraste os quadrados para Manhã, Tarde ou Noite acima.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center bg-surface-850 border border-zinc-800 rounded-xl p-1 text-xs">
@@ -628,10 +628,10 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
         <div>
           <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 font-mono text-[11px] font-semibold">
-            TÉCNICA POMODORO • ALARME
+            TÉCNICA POMODORO
           </span>
           <h2 class="text-lg sm:text-xl font-bold text-zinc-50 tracking-tight mt-1">
-            Cronômetro &amp; Alarme Pomodoro (Foco / Pausa Curta / Pausa Longa)
+            Cronômetro &amp; Alarme 
           </h2>
           <p class="text-xs text-zinc-400">
             Ciclos configuráveis com aviso visual e som ao encerrar. Use ↑, ↓ ou × para reposicionar onde preferir.
@@ -685,7 +685,7 @@
           <div class="rounded-xl bg-surface-850/90 border border-zinc-800 p-3 text-xs text-zinc-300">
             <p class="font-semibold text-indigo-300 mb-1">Como combinar com seus fluxos:</p>
             <p class="text-zinc-400 leading-relaxed">
-              Escolha 1 tarefa macro do dia (ex.: TCC ou Backend), quebre em um passo pequeno e rode um ciclo Pomodoro sem interrupções. Ao soar o alarme, faça a pausa e registre os minutos concluídos.
+              Escolha 1 Atividade alocada por período ou do Checklist e rode um ciclo Pomodoro sem interrupções. Ao soar o alarme, faça a pausa, registre o tempo dedicado na Matriz de Horários e/ou de Check.
             </p>
           </div>
         </div>
@@ -697,10 +697,10 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-zinc-800/80">
         <div>
           <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px] font-semibold">
-            COMO USAR • GUIA PRÁTICO DO MAPA AO MICRO-PASSO
+            COMO USAR • GUIA PRÁTICO
           </span>
           <h2 class="text-lg sm:text-xl font-bold text-zinc-50 tracking-tight mt-1">
-            Como Jogar o Seu Dia: Planejamento Macro, Micro-Execução e Registro de Tempo
+            Como Organizar Sua Vida ao Seu Dia: Planejamento Macro, Micro-Execução e Registro de Tempo
           </h2>
           <p class="text-xs text-zinc-400">
             Pense no site como uma bancada com duas escalas: o <strong>mapa macro (áreas e prazos)</strong> e a <strong>ação micro (cumprir, marcar e medir)</strong>.
@@ -718,18 +718,18 @@
         <div class="rounded-2xl border border-cyan-500/25 bg-surface-900/90 p-4 space-y-2.5">
           <h3 class="text-sm font-bold text-cyan-300">🗺️ 1. Planejamento Macro: Áreas da Vida, Prazos e Grade</h3>
           <ol class="space-y-2 text-zinc-300 list-decimal pl-4 leading-relaxed">
-            <li><strong>Monte o Mapa das Áreas da Vida:</strong> Em <em>Banco de Atividades por Área da Vida</em>, cada coluna representa uma área (ex.: Graduação, Higiene e Cuidados, Casa e Rotina, Finanças). Use <strong>+ Quadrado</strong> para criar subatividades dentro da área ou <strong>+ Nova Área</strong> para abrir uma nova coluna com cor própria.</li>
-            <li><strong>Apague o que não fizer sentido:</strong> Se uma área da vida deixou de fazer parte do seu momento, clique no botão <strong>×</strong> no topo da coluna para remover a área junto com as subatividades dela (e use <em>Exportar/Importar</em> JSON quando quiser backup).</li>
-            <li><strong>Conecte Semana, Calendário e Horas:</strong> Registre datas-chave no <em>Calendário Anual</em>, clique no dia da semana em <em>Visão Semanal Rápida</em> para focar o dia e distribua blocos de horas (base 60: <code>1.5h = 1h30m = 90 min</code>) na <em>Matriz de Horários</em>.</li>
+            <li><strong>Monte o Mapa das Áreas da Vida:</strong> Em <em>Banco de Atividades</em>, cada coluna representa uma área da vida (ex.: Financeira, Profissional, Emocional, , Documental & Jurídico). Use <strong>+ Quadrado</strong> para criar atividades dentro da área ou <strong>+ Nova Área</strong> para abrir uma nova coluna com cor própria.</li>
+            <li><strong>Apague o que não fizer sentido:</strong> Se uma área da vida deixou de fazer parte do seu momento, clique no botão <strong>×</strong> no topo da coluna para remover a área junto com as atividades dela (e use <em>Exportar/Importar</em> JSON quando quiser backup).</li>
+            <li><strong>Conecte Mês, Semana, Dia e Hora:</strong> Registre datas-chave (compromisso) no <em>Calendário Anual</em> e acompanhe a contagem de dias que faltam para chegar, coloque uma atividade da área de vida na <em>Visão Semanal</em> no turno da Manhã, Tarde ou Noite, use o cronometro pomodoro para focar durante a execução e contabilize o tempo até finalizar a atividade (<code>1.5h = 1h30m = 90 min</code>) na <em>Matriz de Horários</em>.</li>
           </ol>
         </div>
 
         <div class="rounded-2xl border border-emerald-500/25 bg-surface-900/90 p-4 space-y-2.5">
           <h3 class="text-sm font-bold text-emerald-300">🎯 2. Cumprindo Microatividades (Com ou Sem Pomodoro)</h3>
           <ol class="space-y-2 text-zinc-300 list-decimal pl-4 leading-relaxed">
-            <li><strong>Origem Livre (Macro ou Avulsa):</strong> Uma microatividade pode nascer de um quadrado puxado de uma <em>Área da Vida</em> para os turnos (<em>Manhã, Tarde, Noite</em>), de uma sequência clicável em <em>Como Fazer</em>, ou surgir na hora como tarefa avulsa do dia.</li>
-            <li><strong>Com Pomodoro ou Ritmo Próprio:</strong> Quer cadência com alarme? Use o quadro <em>Pomodoro</em> (Foco / Pausa Curta / Pausa Longa). Prefere fluxo contínuo ou seu próprio cronômetro? Execute direto sem disparar o Pomodoro — o sistema não exige o timer para registrar avanço.</li>
-            <li><strong>Registre Execução e/ou Tempo:</strong> Ao concluir uma tarefa ou etapa, marque o check/conclusão e/ou preencha os minutos executados (ex.: no campo de tempo da atividade, nos checklists ou na matriz/conversor base 60). Você pode registrar apenas que executou, apenas o tempo gasto, ou ambos.</li>
+            <li><strong>Origem Livre (Macro ou Avulsa):</strong> Uma microatividade pode nascer de um quadrado puxado de uma <em>Área da Vida</em> para os turnos (<em>Manhã, Tarde, Noite</em>), de uma sequência clicável em <em>Como Fazer</em>, surgir na hora como tarefa avulsa do dia, ou apenas uma tarefa do Checklist.</li>
+            <li><strong>Com Pomodoro ou Ritmo Próprio:</strong> Quer cadência com alarme? Use o quadro <em>Pomodoro</em> (Foco / Pausa Curta / Pausa Longa) ajustando o tempo. Prefere fluxo contínuo ou seu próprio cronômetro? Execute direto sem disparar o Pomodoro — o sistema não exige o timer para registrar avanço.</li>
+            <li><strong>Registre Execução e/ou Tempo:</strong> Ao concluir uma tarefa ou etapa, marque o check/conclusão e/ou preencha o tempo para ser executado (ex.: no campo de tempo da atividade, nos checklists ou na matriz). Você pode registrar apenas que executou, apenas o tempo gasto, ou ambos.</li>
           </ol>
         </div>
       </div>
@@ -738,7 +738,7 @@
         <div class="rounded-2xl border border-amber-500/30 bg-amber-950/15 p-4 space-y-1.5">
           <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">💛 Dias de Desânimo ou Crises Depressivas</h3>
           <p class="text-zinc-300 leading-relaxed">
-            Em dias de desânimo ou crises depressivas, use o quadro <a href="#sec-pocket-summary" class="underline text-amber-200 hover:text-amber-100">Resumo Rápido de Bolso</a> (no final da página) com as atividades mínimas para tentar manter o ritmo e o foco sem se sobrecarregar. Essa sensação é temporária — e se precisar conversar ou buscar apoio, ligue gratuitamente para <strong>188</strong> (<strong>CVV — Centro de Valorização da Vida</strong>).
+            Em dias difíceis use o quadro <a href="#sec-pocket-summary" class="underline text-amber-200 hover:text-amber-100">Resumo Rápido de Bolso</a> (no final da página) com as atividades mínimas para tentar manter o ritmo e o foco sem se sobrecarregar. Essa sensação é temporária — e se precisar conversar ou buscar apoio, ligue gratuitamente para <strong>188</strong> (<strong>CVV — Centro de Valorização da Vida</strong>).
           </p>
         </div>
 
@@ -789,19 +789,14 @@
         <table class="w-full text-left text-xs">
           <thead class="bg-surface-850 text-zinc-400 font-mono text-[11px]">
             <tr class="hover:bg-zinc-900/50">
-              <td class="px-3.5 py-2.5 font-semibold text-indigo-300 whitespace-nowrap">NOITE (15–30m)</td>
-              <td class="px-3.5 py-2.5">Higiene e preparo do sono</td>
-              <td class="px-3.5 py-2.5">Banho + higiene bucal + cuidar da pele/lábios + separar mochila/roupa do dia seguinte</td>
+              <td class="px-3.5 py-2.5 font-semibold text-amber-300 whitespace-nowrap">MANHA (10–30m)</td>
+              <td class="px-3.5 py-2.5">Higiene e cuidado</td>
+              <td class="px-3.5 py-2.5">Banho completo + higiene bucal + hidratante labial + água + skincare</td>
             </tr>
             <tr class="hover:bg-zinc-900/50">
-              <td class="px-3.5 py-2.5 font-semibold text-emerald-300 whitespace-nowrap">DIÁRIO</td>
-              <td class="px-3.5 py-2.5">Continuidade sem sobrecarga</td>
-              <td class="px-3.5 py-2.5">1 micro-passo de estudo/código ou cuidado básico + registrar o que foi feito</td>
-            </tr>
-            <tr class="hover:bg-zinc-900/50">
-              <td class="px-3.5 py-2.5 font-semibold text-cyan-300 whitespace-nowrap">SEMANAL / MENSAL</td>
-              <td class="px-3.5 py-2.5">Ajuste de rota e prazos</td>
-              <td class="px-3.5 py-2.5">Revisar datas no calendário anual + conferir contas/backup + exportar JSON de segurança</td>
+              <td class="px-3.5 py-2.5 font-semibold text-indigo-300 whitespace-nowrap">NOITE (10–30m)</td>
+              <td class="px-3.5 py-2.5">Higiene e regeneração</td>
+              <td class="px-3.5 py-2.5">Banho + antitranspirante em axilas secas + skincare + higiene bucal/labial + recolher entre 21h–23h.</td>
             </tr>
           </tbody>
         </table>
@@ -812,7 +807,7 @@
 
   <footer class="max-w-[1480px] mx-auto px-4 sm:px-6 mt-10 pt-5 border-t border-zinc-800/80 text-center text-xs text-zinc-400">
     <p>
-      Site desenvolvido por <strong class="text-zinc-200">Dirceu Silvestre</strong> •  
+      Idealizado e Desenvolvido por <strong class="text-zinc-200">Dirceu Silvestre</strong> •  
       <a href="https://github.com/DirceuSilvestre" target="_blank" rel="noopener noreferrer"
         class="text-indigo-400 hover:text-indigo-300 underline font-mono">
         GitHub
