@@ -9,6 +9,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Agenda Eletrônica Completa" />
   <meta property="og:description" content="Organize sua semana, turnos, hábitos e prazos no navegador com persistência local e exportação JSON." />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060334443803743"
+       crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,9 +241,15 @@
   <aside id="ad-slot-left" aria-label="Publicidade lateral esquerda"
     class="hidden 2xl:flex fixed left-3 top-24 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
     <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Publicidade</span>
-    <div id="ad-slot-left-body" class="my-auto py-6 px-2 text-xs text-zinc-500 space-y-1.5">
-      <p class="font-mono text-[11px] text-zinc-400">Slot Lateral E</p>
-      <p class="text-[11px]">Cole aqui o script/banner do seu provedor (ex.: AdSense).</p>
+    <div id="ad-slot-left-body" class="my-auto flex items-center justify-center overflow-hidden w-full">
+      <!-- Anuncio1 -->
+      <ins class="adsbygoogle"
+           style="display:block;width:160px;height:260px"
+           data-ad-client="ca-pub-7060334443803743"
+           data-ad-slot="4630919572"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </div>
     <span class="text-[10px] font-mono text-zinc-600">160×400 / Responsivo</span>
   </aside>
@@ -981,16 +989,12 @@
         <h3 id="event-alert-title" class="text-sm font-bold text-zinc-100 mt-1">Atenção aos seus compromissos</h3>
       </div>
       <div id="event-alert-list" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800">
-        <button type="button" onclick="replayEventAlarmSound()"
-          class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40">
-          🔊 Tocar Alarme
-        </button>
-        <button type="button" onclick="dismissEventAlertPopup()"
-          class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">
-          Entendido
-        </button>
-      </div>
+       <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">
+         <button type="button" onclick="dismissEventAlertPopup()"
+           class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">
+            Entendido
+         </button>
+       </div>
     </div>
   </div>
 
@@ -3795,7 +3799,30 @@ function renderWeeklyDayPeriodBoard() {
 
     BoardRegistry.register('sec-pomodoro', renderPomodoroUi);
 
-    // --- POP-UP + ALARME PARA COMPROMISSOS FALTANDO 5 DIAS, 3 DIAS OU HOJE ---
+  // --- POP-UP + ALARME PARA COMPROMISSOS FALTANDO 5 DIAS, 3 DIAS OU HOJE ---
+    let eventAlertSecondPlayTimer = null;
+ 
+    function clearEventAlertAlarmTimers() {
+      if (eventAlertSecondPlayTimer) {
+        clearTimeout(eventAlertSecondPlayTimer);
+        eventAlertSecondPlayTimer = null;
+      }
+    }
+ 
+    function playEventAlarmTwiceAndStop() {
+      clearEventAlertAlarmTimers();
+      playPomodoroAlarmTone();
+      // A sequência de playPomodoroAlarmTone() dura ~1.30s (última nota termina em ~1.30s);
+      // aguarda 1.55s para disparar o 2º e último toque sem sobreposição e sem loop.
+      eventAlertSecondPlayTimer = setTimeout(() => {
+        eventAlertSecondPlayTimer = null;
+        const popup = document.getElementById('event-alert-popup');
+        if (popup && !popup.classList.contains('hidden')) {
+          playPomodoroAlarmTone();
+        }
+      }, 1550);
+    }
+ 
     function checkUpcomingEventAlertsOnEntry() {
       if (!state || !Array.isArray(state.calendarEvents)) return;
       const today = new Date();
@@ -3827,14 +3854,11 @@ function renderWeeklyDayPeriodBoard() {
       }
 
       openModal('event-alert-popup');
-      playPomodoroAlarmTone();
-    }
-
-    function replayEventAlarmSound() {
-      playPomodoroAlarmTone();
+      playEventAlarmTwiceAndStop();
     }
 
     function dismissEventAlertPopup() {
+      clearEventAlertAlarmTimers();
       closeModal('event-alert-popup');
     }
 
