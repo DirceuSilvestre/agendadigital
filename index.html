@@ -273,7 +273,7 @@
 
   <!-- SLOTS LATERAIS SECUNDÁRIOS PARA MONETIZAÇÃO -->
   <aside id="ad-slot-left-2" aria-label="Publicidade lateral esquerda inferior"
-    class="hidden 2xl:flex fixed right-3 bottom-5 z-30 w-[160px] h-[300px] max-h-[calc(50vh-2.25rem)] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
+    class="hidden 2xl:flex fixed left-3 bottom-5 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
     <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Patrocínio</span>
     <div id="ad-slot-left-2-body" class="my-auto flex items-center justify-center overflow-hidden w-full">
       <!-- Anuncio3 -->
@@ -289,7 +289,7 @@
   </aside>
 
   <aside id="ad-slot-right-2" aria-label="Publicidade lateral direita inferior"
-    class="hidden 2xl:flex fixed right-3 bottom-5 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
+    class="hidden 2xl:flex fixed left-3 bottom-5 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
     <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Patrocínio</span>
     <div id="ad-slot-right-2-body" class="my-auto flex items-center justify-center overflow-hidden w-full">
       <!-- Anuncio4 -->
@@ -3827,18 +3827,62 @@ function renderWeeklyDayPeriodBoard() {
       }
     }
  
-    function playEventAlarmTwiceAndStop() {
+    let pendingAutoplayAlarmFn = null;
+
+    function armAutoplayUnlockForAlarm(alarmFn) {
+      pendingAutoplayAlarmFn = alarmFn;
+      const unlockOnce = async () => {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            if (!audioCtxInstance) audioCtxInstance = new AudioCtx();
+            if (audioCtxInstance.state === 'suspended') {
+              await audioCtxInstance.resume();
+            }
+          }
+          if (typeof pendingAutoplayAlarmFn === 'function') {
+            const fn = pendingAutoplayAlarmFn;
+            pendingAutoplayAlarmFn = null;
+            fn();
+          }
+        } catch (_) {}
+      };
+      document.addEventListener('pointerdown', unlockOnce, { once: true, capture: true });
+      document.addEventListener('keydown', unlockOnce, { once: true, capture: true });
+    }
+
+    async function ensureAudioContextReady() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtxInstance) audioCtxInstance = new AudioCtx();
+      if (audioCtxInstance.state === 'suspended') {
+        await audioCtxInstance.resume();
+      }
+      return audioCtxInstance.state === 'running' ? audioCtxInstance : null;
+    }
+
+    async function playEventAlarmTwiceAndStop() {
       clearEventAlertAlarmTimers();
-      playPomodoroAlarmTone();
-      // A sequência de playPomodoroAlarmTone() dura ~1.30s (última nota termina em ~1.30s);
-      // aguarda 1.55s para disparar o 2º e último toque sem sobreposição e sem loop.
-      eventAlertSecondPlayTimer = setTimeout(() => {
-        eventAlertSecondPlayTimer = null;
-        const popup = document.getElementById('event-alert-popup');
-        if (popup && !popup.classList.contains('hidden')) {
-          playPomodoroAlarmTone();
+      try {
+        const ctx = await ensureAudioContextReady();
+        if (!ctx) {
+          armAutoplayUnlockForAlarm(() => playEventAlarmTwiceAndStop());
+          return;
         }
-      }, 1550);
+        playPomodoroAlarmTone();
+        // playPomodoroAlarmTone() dura ~1.30s; 1600ms evita sobreposição entre os 2 toques
+        eventAlertSecondPlayTimer = setTimeout(async () => {
+          eventAlertSecondPlayTimer = null;
+          const popup = document.getElementById('event-alert-popup');
+          if (!popup || popup.classList.contains('hidden')) return;
+          const readyCtx = await ensureAudioContextReady();
+          if (readyCtx) {
+            playPomodoroAlarmTone();
+          }
+        }, 1600);
+      } catch (_) {
+        armAutoplayUnlockForAlarm(() => playEventAlarmTwiceAndStop());
+      }
     }
  
     function checkUpcomingEventAlertsOnEntry() {
