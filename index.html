@@ -13,8 +13,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060334443803743"
-       crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,10 +225,14 @@
         </label>
 
         <button type="button" onclick="openModal('reset-modal')" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-rose-950/30 hover:bg-rose-900/40 text-rose-300 border border-rose-800/40 transition whitespace-nowrap shrink-0">
-          Reset
-        </button>
-      </div>
-    </div>
+           Reset
+         </button>
+ 
+         <a href="/privacidade.html" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-surface-850 hover:bg-surface-800 text-indigo-300 border border-indigo-500/35 transition whitespace-nowrap shrink-0">
+           Privacidade
+         </a>
+       </div>
+     </div>
 
     <!-- Barra de Quadros Ocultos -->
     <div id="hidden-boards-bar" class="hidden bg-surface-900/95 border-t border-zinc-800 px-4 sm:px-6 py-2">
@@ -241,88 +243,58 @@
     </div>
   </header>
 
-<!-- SLOT PROPAGANDA ESQUERDO (FIXO EM TELAS LARGAS) -->
-  <aside id="ad-slot-left" aria-label="Publicidade lateral esquerda"
-    class="hidden 2xl:flex fixed left-3 top-24 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Publicidade</span>
-    <div id="ad-slot-left-body" class="my-auto py-6 px-2 text-xs text-zinc-500 space-y-1.5">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060334443803743"
-           crossorigin="anonymous"></script>
-      <!-- Anuncio2 -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-7060334443803743"
-           data-ad-slot="1549073626"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-    <span class="text-[10px] font-mono text-zinc-600">160×400 / Responsivo</span>
-  </aside>
-
-  <!-- SLOT PROPAGANDA DIREITO (FIXO EM TELAS LARGAS) -->
-  <aside id="ad-slot-right" aria-label="Publicidade lateral direita"
-    class="hidden 2xl:flex fixed right-3 top-24 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Publicidade</span>
-    <div id="ad-slot-right-body" class="my-auto py-6 px-2 text-xs text-zinc-500 space-y-1.5">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060334443803743"
-           crossorigin="anonymous"></script>
-      <!-- Anuncio2 -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-7060334443803743"
-           data-ad-slot="1549073626"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-    <span class="text-[10px] font-mono text-zinc-600">160×400 / Responsivo</span>
-  </aside>
-
-  <!-- SLOTS LATERAIS SECUNDÁRIOS PARA MONETIZAÇÃO -->
-  <aside id="ad-slot-left-2" aria-label="Publicidade lateral esquerda inferior"
-    class="hidden 2xl:flex fixed left-3 bottom-5 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Patrocínio</span>
-    <div id="ad-slot-left-2-body" class="my-auto py-3 px-2 text-xs text-zinc-500 space-y-1">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060334443803743"
-           crossorigin="anonymous"></script>
-      <!-- Anuncio3 -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-7060334443803743"
-           data-ad-slot="6044073596"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-    <span class="text-[10px] font-mono text-zinc-600">160×400</span>
-  </aside>
-
-  <aside id="ad-slot-right-2" aria-label="Publicidade lateral direita inferior"
-    class="hidden 2xl:flex fixed right-3 bottom-5 z-30 w-[160px] h-[400px] flex-col justify-between rounded-2xl border border-dashed border-zinc-800 bg-surface-900/80 p-3 text-center">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Patrocínio</span>
-    <div id="ad-slot-right-2-body" class="my-auto py-3 px-2 text-xs text-zinc-500 space-y-1">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060334443803743"
-         crossorigin="anonymous"></script>
-    <!-- Anuncio4 -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-7060334443803743"
-         data-ad-slot="1319515478"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-    </div>
-    <span class="text-[10px] font-mono text-zinc-600">160×400</span>
-  </aside>
+   <!-- SLOT PROPAGANDA ESQUERDO (FIXO EM TELAS LARGAS) -->
+   <aside id="ad-slot-left" aria-label="Publicidade lateral esquerda"
+     class="hidden 2xl:flex fixed left-3 top-24 z-30 w-[160px] h-[280px] flex-col justify-between rounded-2xl border border-zinc-800 bg-surface-900/85 p-2.5 text-center">
+     <div id="ad-slot-left-body" class="my-auto w-full overflow-hidden">
+       <ins class="adsbygoogle"
+            style="display:block"
+            data-ad-client="ca-pub-7060334443803743"
+            data-ad-slot="1549073626"
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+       <script>
+         (window.adsbygoogle = window.adsbygoogle || []).push({});
+       </script>
+     </div>
+   </aside>
+ 
+   <!-- SLOT PROPAGANDA DIREITO (FIXO EM TELAS LARGAS) -->
+   <aside id="ad-slot-right" aria-label="Publicidade lateral direita"
+     class="hidden 2xl:flex fixed right-3 top-24 z-30 w-[160px] h-[280px] flex-col justify-between rounded-2xl border border-zinc-800 bg-surface-900/85 p-2.5 text-center">
+     <div id="ad-slot-right-body" class="my-auto w-full overflow-hidden">
+       <ins class="adsbygoogle"
+            style="display:block"
+            data-ad-client="ca-pub-7060334443803743"
+            data-ad-slot="6044073596"
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+       <script>
+         (window.adsbygoogle = window.adsbygoogle || []).push({});
+       </script>
+     </div>
+   </aside>
+ 
+   <!-- SLOTS LATERAIS SECUNDÁRIOS PARA MONETIZAÇÃO -->
+   <aside id="ad-slot-left-2" aria-label="Publicidade lateral esquerda inferior"
+     class="hidden 2xl:flex fixed left-3 bottom-5 z-30 w-[160px] h-[280px] flex-col justify-between rounded-2xl border border-zinc-800 bg-surface-900/85 p-2.5 text-center">
+     <div id="ad-slot-left-2-body" class="my-auto w-full overflow-hidden">
+       <ins class="adsbygoogle"
+            style="display:block"
+            data-ad-client="ca-pub-7060334443803743"
+            data-ad-slot="1319515478"
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+       <script>
+         (window.adsbygoogle = window.adsbygoogle || []).push({});
+       </script>
+     </div>
+   </aside>
+ 
+   <aside id="ad-slot-right-2" aria-label="Publicidade lateral direita inferior"
+     class="hidden 2xl:flex fixed right-3 bottom-5 z-30 w-[160px] h-[280px] flex-col justify-between rounded-2xl border border-zinc-800 bg-surface-900/85 p-2.5 text-center">
+     <div id="ad-slot-right-2-body" class="my-auto w-full overflow-hidden"></div>
+   </aside>
 
   <!-- WIDGET AUTOMÁTICO DE PREVISÃO DO TEMPO (SEM CHAVE DE API) -->
   <div id="weather-widget-bar" class="max-w-[1480px] mx-auto px-4 sm:px-6 pt-4">
