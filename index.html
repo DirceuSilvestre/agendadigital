@@ -2302,20 +2302,7 @@ function renderWeeklyDayPeriodBoard() {
         <td class="bg-surface-850"></td>
       `;
 
-      const exTypes = Array.isArray(state.horarios.exerciseTypes) ? state.horarios.exerciseTypes : DEFAULT_EXERCISE_TYPES;
-      let exHtml = `<td class="p-2 font-semibold text-zinc-300 bg-surface-850/70">Tipo Exercício</td>`;
-      for (let c = 0; c < 7; c++) {
-        const val = exTypes[c] || '';
-        exHtml += `
-          <td class="p-1 bg-surface-850/70">
-            <input type="text" value="${escapeHtml(val)}" onchange="updateExerciseType(${c}, this.value)"
-              class="matrix-input text-[11px] text-emerald-300 font-sans" />
-          </td>
-        `;
-      }
-      exHtml += `<td class="p-2 text-center text-[10px] font-mono text-zinc-400 bg-surface-850/70">Base 60</td><td class="bg-surface-850/70"></td>`;
-
-      tfoot.innerHTML = `<tr>${footHtml}</tr><tr>${exHtml}</tr>`;
+      tfoot.innerHTML = `<tr>${footHtml}</tr>`;
 
       const allocMin = colMinutes.reduce((a, b) => a + b, 0);
       const balanceBox = document.getElementById('weekly-balance-box');
