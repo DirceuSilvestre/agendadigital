@@ -2302,6 +2302,17 @@ function renderWeeklyDayPeriodBoard() {
         <td class="bg-surface-850"></td>
       `;
 
+      const exTypes = Array.isArray(state.horarios.exerciseTypes) ? state.horarios.exerciseTypes : DEFAULT_EXERCISE_TYPES;
+      for (let c = 0; c < 7; c++) {
+        const val = exTypes[c] || '';
+        exHtml += `
+          <td class="p-1 bg-surface-850/70">
+            <input type="text" value="${escapeHtml(val)}" onchange="updateExerciseType(${c}, this.value)"
+              class="matrix-input text-[11px] text-emerald-300 font-sans" />
+          </td>
+        `;
+      }
+
       tfoot.innerHTML = `<tr>${footHtml}</tr><tr>${exHtml}</tr>`;
 
       const allocMin = colMinutes.reduce((a, b) => a + b, 0);
