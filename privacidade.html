@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Agenda Eletrônica Completa</title>
+  <link rel="canonical" href="https://agendadigital-alpha.vercel.app/privacidade.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="Política de Privacidade, uso de cookies, Google AdSense e tratamento de dados locais da Agenda Eletrônica Completa." />
+  <meta name="robots" content="index, follow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#09090b',
+              900: '#111115',
+              850: '#17171d',
+              800: '#1f1f27',
+              700: '#2b2b36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #111115; }
+    ::-webkit-scrollbar-thumb { background: #2b2b36; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f50; }
+
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .panel-card {
+      background: linear-gradient(180deg, #15151b 0%, #101015 100%);
+      border: 1px solid #252530;
+      border-radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200 pb-16">
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-surface-950/90 border-b border-zinc-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-mono font-bold text-sm shrink-0">
+          OS
+        </div>
+        <div class="min-w-0">
+          <span class="block text-sm sm:text-base font-bold tracking-tight text-zinc-100 truncate">
+            Agenda Eletrônica Completa
+          </span>
+          <span class="block text-[11px] font-mono text-zinc-400">
+            Transparência, Privacidade &amp; Políticas de Publicidade
+          </span>
+        </div>
+      </div>
+
+      <a href="/index.html"
+        class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition shrink-0">
+        ← Voltar à Agenda
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
+
+    <!-- CABEÇALHO DO DOCUMENTO -->
+    <section class="panel-card p-6 sm:p-8 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px] font-semibold">
+          DOCUMENTO LEGAL • LGPD &amp; GOOGLE ADSENSE
+        </span>
+        <span class="text-xs font-mono text-zinc-400">Última atualização: Dezembro de 2026</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-zinc-50 tracking-tight">
+        Política de Privacidade e Uso de Cookies
+      </h1>
+
+      <p class="text-sm text-zinc-300 leading-relaxed">
+        A sua privacidade é prioridade na <strong>Agenda Eletrônica Completa</strong>. Esta Política de Privacidade descreve de forma clara e objetiva quais informações são tratadas durante o uso desta aplicação web, como funciona o armazenamento local no seu dispositivo e como parceiros de publicidade — em especial o <strong>Google AdSense</strong> — utilizam cookies e identificadores para veicular anúncios.
+      </p>
+    </section>
+
+    <!-- 1. ARMAZENAMENTO LOCAL E AUSÊNCIA DE SERVIDOR PRÓPRIO -->
+    <section class="panel-card p-6 sm:p-7 shadow-xl space-y-3 text-sm">
+      <h2 class="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-emerald-400 font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30">01</span>
+        Armazenamento Local (Sem Banco de Dados Próprio)
+      </h2>
+      <p class="text-zinc-300 leading-relaxed">
+        A <strong>Agenda Eletrônica Completa</strong> funciona inteiramente no lado do cliente (<em>client-side</em>). Nós <strong>não exigimos cadastro</strong>, não solicitamos nome, CPF ou senha e <strong>não enviamos suas tarefas, horários, checklists, compromissos ou anotações pessoais para servidores próprios</strong>.
+      </p>
+      <ul class="space-y-2 text-zinc-300 list-disc pl-5 leading-relaxed">
+        <li>
+          <strong>LocalStorage (<code class="text-indigo-300 font-mono text-xs">agenda_eletronica_completa_v2_state</code>):</strong> Todos os registros que você cria na agenda ficam gravados exclusivamente no armazenamento interno do seu próprio navegador.
+        </li>
+        <li>
+          <strong>Cookie Funcional Próprio (<code class="text-indigo-300 font-mono text-xs">agenda_eletronica_user_v2</code>):</strong> Utilizado estritamente para lembrar preferências técnicas de interface (como tema visual, escala de fonte e estado de quadros ocultos) por até 180 dias.
+        </li>
+        <li>
+          <strong>Controle Total pelo Usuário:</strong> Você pode exportar, apagar ou redefinir todos os seus dados a qualquer momento usando os botões <em>Exportar</em> ou <em>Reset</em> no topo da aplicação, ou limpando os dados de navegação do seu navegador.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. GOOGLE ADSENSE E COOKIES DE PUBLICIDADE (CLÁUSULA OBRIGATÓRIA) -->
+    <section class="panel-card p-6 sm:p-7 shadow-xl space-y-3 text-sm border-indigo-500/30">
+      <h2 class="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-indigo-400 font-mono text-xs px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30">02</span>
+        Publicidade e Cookies do Google AdSense
+      </h2>
+      <p class="text-zinc-300 leading-relaxed">
+        Para manter esta ferramenta gratuita e acessível, exibimos espaços publicitários gerenciados pelo <strong>Google AdSense</strong> (identificador de editor <code class="text-zinc-200 font-mono text-xs">ca-pub-7060334443803743</code>). Ao acessar este site, fornecedores terceiros, incluindo o Google, utilizam cookies e tecnologias semelhantes para veicular anúncios relevantes:
+      </p>
+      <ul class="space-y-2 text-zinc-300 list-disc pl-5 leading-relaxed">
+        <li>
+          <strong>Cookies de Publicidade (como o cookie DoubleClick):</strong> Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base nas suas visitas anteriores a este website ou a outros websites na internet.
+        </li>
+        <li>
+          <strong>Anúncios Personalizados e Não Personalizados:</strong> Com o uso de cookies de publicidade, o Google e os parceiros dele podem veicular anúncios para você com base nas visitas feitas aos seus sites e/ou a outros sites na internet.
+        </li>
+        <li>
+          <strong>Como Desativar a Publicidade Personalizada:</strong> Você pode desativar a publicidade personalizada a qualquer momento acessando as
+          <a href="https://adssettings.google.com/authenticated" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 underline font-medium">
+            Configurações de Anúncios do Google
+          </a>.
+          Alternativamente, você pode desativar o uso de cookies de fornecedores terceiros para publicidade personalizada acessando o portal
+          <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 underline font-medium">
+            www.aboutads.info
+          </a>.
+        </li>
+        <li>
+          <strong>Mais Informações sobre o Uso de Dados pelo Google:</strong> Para entender como o Google utiliza dados quando você acessa sites de parceiros, consulte a página oficial
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 underline font-medium">
+            Como o Google usa informações de sites ou apps que utilizam nossos serviços
+          </a>.
+        </li>
+      </ul>
+    </section>
+
+      <p class="text-zinc-300 leading-relaxed mt-3"><strong class="text-zinc-100">Vercel Web Analytics:</strong> a página inicial carrega o script de insights da Vercel para contagem agregada de visitas e visualizações, sem identificar você pessoalmente e sem usar os dados da sua agenda, que permanecem no seu navegador.</p>
+    <!-- 3. GEOLOCALIZAÇÃO E WIDGET DE PREVISÃO DO TEMPO -->
+    <section class="panel-card p-6 sm:p-7 shadow-xl space-y-3 text-sm">
+      <h2 class="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-cyan-400 font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30">03</span>
+        Geolocalização e Serviço de Previsão do Tempo (Open-Meteo)
+      </h2>
+      <p class="text-zinc-300 leading-relaxed">
+        A agenda conta com um painel informativo de previsão do tempo semanal integrado à API pública <strong>Open-Meteo</strong>:
+      </p>
+      <ul class="space-y-2 text-zinc-300 list-disc pl-5 leading-relaxed">
+        <li>
+          <strong>Permissão Opcional do Navegador:</strong> O site pode solicitar permissão de geolocalização (<code class="text-cyan-300 font-mono text-xs">navigator.geolocation</code>) para exibir o clima da sua região. A concessão é totalmente opcional; caso você recuse ou bloqueie, o widget utilizará automaticamente uma localização padrão (Nova Iguaçu, RJ) sem prejudicar nenhuma funcionalidade da agenda.
+        </li>
+        <li>
+          <strong>Uso Estrito em Tempo Real:</strong> Quando autorizadas, as coordenadas geográficas são enviadas exclusivamente em tempo real para <code class="text-cyan-300 font-mono text-xs">api.open-meteo.com</code> para consulta meteorológica e <strong>não são armazenadas em histórico ou vinculadas à sua identidade</strong>.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. SERVIÇOS DE INFRAESTRUTURA E CDNs -->
+    <section class="panel-card p-6 sm:p-7 shadow-xl space-y-3 text-sm">
+      <h2 class="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-amber-400 font-mono text-xs px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30">04</span>
+        Recursos Externos, Hospedagem e Registros Técnicos
+      </h2>
+      <p class="text-zinc-300 leading-relaxed">
+        Para entregar interface rápida e fontes legíveis, o navegador estabelece conexões técnicas padrão com provedores de infraestrutura:
+      </p>
+      <ul class="space-y-2 text-zinc-300 list-disc pl-5 leading-relaxed">
+        <li>
+          <strong>Hospedagem (Vercel):</strong> Infraestrutura responsável por servir os arquivos estáticos da aplicação com conexão criptografada (HTTPS).
+        </li>
+        <li>
+          <strong>Google Fonts e Tailwind CSS CDN:</strong> Utilizados para carregamento de tipografia e estilização visual. Nessas requisições HTTP padrão, os servidores de destino recebem dados técnicos básicos de rede (como endereço IP e cabeçalho <em>User-Agent</em> do navegador) necessários para a entrega do arquivo.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. DIREITOS DO TITULAR (LGPD) -->
+    <section class="panel-card p-6 sm:p-7 shadow-xl space-y-3 text-sm">
+      <h2 class="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-purple-400 font-mono text-xs px-2 py-0.5 rounded bg-purple-500/10 border border-purple-500/30">05</span>
+        Seus Direitos (Lei Geral de Proteção de Dados — Lei nº 13.709/2018)
+      </h2>
+      <p class="text-zinc-300 leading-relaxed">
+        Em conformidade com a LGPD, você tem direito à confirmação da existência de tratamento, acesso, correção, portabilidade e eliminação de dados. Como os dados operacionais da agenda permanecem sob sua custódia exclusiva no navegador do seu dispositivo, você pode exercer esses direitos diretamente na interface (via exportação JSON, edição ou reset) e gerenciar cookies de terceiros nas configurações do seu navegador ou nos links indicados na Seção 02.
+      </p>
+    </section>
+
+    <!-- 6. LINKS EXTERNOS E ALTERAÇÕES -->
+    <section class="panel-card p-6 sm:p-7 shadow-xl space-y-3 text-sm">
+      <h2 class="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-rose-400 font-mono text-xs px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/30">06</span>
+        Links para Sites Externos e Atualizações desta Política
+      </h2>
+      <p class="text-zinc-300 leading-relaxed">
+        Esta aplicação pode conter links para sites externos (como o perfil do desenvolvedor no GitHub ou páginas informativas do Google). Não temos controle sobre o conteúdo ou as práticas de privacidade de sites de terceiros e recomendamos a leitura das respectivas políticas ao visitá-los. Esta Política de Privacidade pode ser atualizada periodicamente para refletir melhorias técnicas ou adequações regulatórias.
+      </p>
+    </section>
+
+    <!-- 7. CONTATO -->
+    <section class="panel-card p-6 sm:p-7 shadow-xl space-y-3 text-sm">
+      <h2 class="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-indigo-400 font-mono text-xs px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30">07</span>
+        Contato do Responsável
+      </h2>
+      <p class="text-zinc-300 leading-relaxed">
+        Em caso de dúvidas sobre esta Política de Privacidade ou sobre o funcionamento técnico da <strong>Agenda Eletrônica Completa</strong>, entre em contato com o desenvolvedor:
+      </p>
+      <div class="rounded-xl bg-surface-900 border border-zinc-800 p-4 text-xs font-mono text-zinc-300 space-y-1">
+        <p><strong class="text-zinc-100">Responsável:</strong> Dirceu Silvestre</p>
+        <p><strong class="text-zinc-100">Repositório / Perfil:</strong> <a href="https://github.com/DirceuSilvestre" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">github.com/DirceuSilvestre</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 mt-10 pt-5 border-t border-zinc-800/80 text-center text-xs text-zinc-400">
+    <p>
+      Idealizado e Desenvolvido por <strong class="text-zinc-200">Dirceu Silvestre</strong> •
+      <a href="/index.html" class="text-indigo-400 hover:text-indigo-300 underline font-mono">
+        Agenda Eletrônica
+      </a> •
+      <a href="https://github.com/DirceuSilvestre" target="_blank" rel="noopener noreferrer"
+        class="text-indigo-400 hover:text-indigo-300 underline font-mono">
+        GitHub
+      </a>
+    </p>
+  </footer>
+
+</body>
+</html>
